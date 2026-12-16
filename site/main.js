@@ -358,6 +358,6 @@ function nova(canvas, o) {
   const visIO = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }); visIO.observe(canvas);
 }
 const small = innerWidth < 700;
-nova($('#nova'), {n: small ? 9000 : 22000, sc: 1.05, ox: .38, oy: .12, ps: 2.2, al: .55, scroll: true, play: true});
+nova($('#nova'), {n: small ? 9000 : 22000, sc: 1.05, ox: .44, oy: .05, ps: 2.2, al: .55, scroll: true, play: true});
 nova($('#nova2'), {n: small ? 5000 : 12000, sc: 1.3, ox: 0, oy: 0, ps: 1.8, al: .32});
 }

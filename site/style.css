@@ -65,7 +65,7 @@ kbd{font:600 12px var(--body)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:#00072D80;backdrop-filter:blur(6px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc84;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
-.hero h1{font-size:clamp(64px,12.5vw,190px);font-weight:800;line-height:.92;margin:22px 0 18px;letter-spacing:-.045em}
+.hero h1{font-size:clamp(64px,9.6vw,150px);font-weight:800;line-height:.92;margin:22px 0 18px;letter-spacing:-.045em}
 .split .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg);filter:blur(8px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
 body.ready .split .ch{opacity:1;transform:none;filter:none}
 .rot{font:600 clamp(20px,2.8vw,34px) var(--disp);margin:0 0 18px;color:var(--ink)}
@@ -224,3 +224,19 @@ body.ready .play.gone{opacity:0;transition-delay:0s}
 .hero.charging~#ring,.charging #ring{border-color:var(--hot2)}
 @media(max-width:640px){.play{inset-inline:18px;bottom:24px;justify-content:flex-start;text-align:start;max-width:none}.hero{padding-bottom:90px}}
 @media(max-width:640px){.rot{min-height:2.5em}}
+
+/* the desk illustration from the original site, lit by the star behind it */
+.desk-wrap{position:absolute;inset-inline-end:clamp(18px,5vw,80px);top:50%;width:min(40vw,600px);transform:translateY(-46%);pointer-events:none;opacity:0;transition:opacity 1.2s .9s,transform 1.4s .9s cubic-bezier(.2,.8,.2,1)}
+body:not(.ready) .desk-wrap{transform:translateY(-40%) scale(.94)}
+body.ready .desk-wrap{opacity:1}
+.desk{width:100%;height:auto;display:block;filter:drop-shadow(0 0 1px #A6E1FA) drop-shadow(0 0 28px #A6E1FA55)}
+.desk rect[fill="#0E6BA8"]{animation:code 2.6s steps(1) infinite}.desk rect:nth-of-type(3n){animation-delay:-.9s}.desk rect:nth-of-type(3n+1){animation-delay:-1.7s}.desk rect:nth-of-type(4n){animation-duration:1.9s}
+.hero.charging .desk-wrap{transform:translateY(-46%) scale(.98);filter:brightness(1.25)}
+[dir=rtl] .desk{transform:scaleX(-1)}
+@media(max-width:900px){.desk-wrap{width:min(46vw,420px);top:110px;transform:none}body:not(.ready) .desk-wrap{transform:scale(.94)}}
+@media(max-width:640px){.desk-wrap{inset-inline:0;margin:auto;width:min(68vw,300px);top:84px}}
+@keyframes code{50%{opacity:.25}}
+.hero h1 .word{display:block;width:max-content}
+@media(max-width:1100px) and (min-width:641px){.desk-wrap{width:min(38vw,380px);top:96px;transform:none}body:not(.ready) .desk-wrap{transform:scale(.94)}}
+@media(max-width:640px){.desk-wrap{width:min(56vw,230px);top:80px}}
+[dir=rtl] .hero h1 .word{margin-left:auto}

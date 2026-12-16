@@ -10,7 +10,7 @@
 <meta property="og:description" content="Paid media that pays back, and the sites it lands on.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hamzafakhir.me/">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#00072D">
 <link rel="icon" href="assets/hf-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +19,20 @@
 </head>
 <body>
 
-<div id="loader" aria-hidden="true"><span id="loadNum">0</span><i></i></div>
+<div id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <img class="ilogo" src="assets/hf-logo.png" alt="" width="170" height="170">
+    <div class="sig"><b>&lt;</b> Hamza_Fakhir <b>/&gt;</b></div>
+    <div class="icount"><span id="loadNum">0</span>%</div>
+  </div>
+  <i class="bar"></i>
+  <button id="skip" tabindex="-1">Skip intro</button>
+</div>
+<div id="flash" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
 
 <header id="top">
-  <a href="#home" class="mark" aria-label="Hamza Fakhir, back to top"><img src="assets/hf-logo.png" alt="" width="34" height="34"><b>Hamza Fakhir</b></a>
+  <a href="#home" class="mark" aria-label="Hamza Fakhir, back to top"><img src="assets/hf-logo.png" alt="" width="34" height="34"><span class="sigs"><i>&lt;</i> Hamza_Fakhir <i>/&gt;</i></span></a>
   <nav>
     <a href="#work">Work</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     <button id="kbtn" class="kbtn" aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>

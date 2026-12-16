@@ -28,9 +28,9 @@ const cases = [
 ];
 
 const services = [
-  {t:'Performance marketing', c:'#ff5a1f', p:'From business goals to buyer personas to campaigns that scale. Google, Meta, TikTok and Snapchat, set up and optimised for return on ad spend.', tags:['Google Ads','Meta','TikTok','Snapchat','Keyword research','CRO','Tracking']},
-  {t:'Web & e-commerce', c:'#ffb36b', p:'Fast, responsive sites and stores that turn that traffic into orders. Shopify and WordPress when speed matters, React and Node when it needs to be custom.', tags:['Shopify','WordPress','React','Node.js','Express','MongoDB']},
-  {t:'Cloud & infrastructure', c:'#7fd6ff', p:'Hosting, DNS, databases and the boring parts that keep everything up. Virtual machines, containers and audits across the big clouds.', tags:['AWS','Google Cloud','Azure','Firebase','Docker','Network audit']},
+  {t:'Performance marketing', c:'#0E6BA8', p:'From business goals to buyer personas to campaigns that scale. Google, Meta, TikTok and Snapchat, set up and optimised for return on ad spend.', tags:['Google Ads','Meta','TikTok','Snapchat','Keyword research','CRO','Tracking']},
+  {t:'Web & e-commerce', c:'#A6E1FA', p:'Fast, responsive sites and stores that turn that traffic into orders. Shopify and WordPress when speed matters, React and Node when it needs to be custom.', tags:['Shopify','WordPress','React','Node.js','Express','MongoDB']},
+  {t:'Cloud & infrastructure', c:'#3E7BFA', p:'Hosting, DNS, databases and the boring parts that keep everything up. Virtual machines, containers and audits across the big clouds.', tags:['AWS','Google Cloud','Azure','Firebase','Docker','Network audit']},
 ];
 
 const journey = [
@@ -69,15 +69,32 @@ const h1 = $('.split');
 h1.setAttribute('aria-label', h1.textContent);
 h1.innerHTML = h1.textContent.split(' ').map((w, wi) => `<span style="display:inline-block;white-space:nowrap">${[...w].map((ch, i) => `<span class="ch" aria-hidden="true" style="transition-delay:${200 + (wi * 6 + i) * 45}ms">${esc(ch)}</span>`).join('')}</span>`).join(' ');
 
-/* ---------- loader ---------- */
+/* ---------- intro: logo, signature, then the bang ---------- */
+let bangAt = Infinity;
 {
-  const n = $('#loadNum'), l = $('#loader');
-  let p = 0;
-  const done = () => { n.textContent = '100'; l.style.setProperty('--p', '100%'); setTimeout(() => document.body.classList.add('ready'), reduce ? 0 : 250); };
-  if (reduce) done();
+  const intro = $('#intro'), n = $('#loadNum');
+  let seen = false; try { seen = !!sessionStorage.getItem('hf-intro'); } catch {}
+  if (seen) document.body.classList.add('quick');
+  const dur = seen ? 1000 : 2700, t0 = performance.now();
+  const bang = () => {
+    if (bangAt < Infinity) return;
+    n.textContent = '100'; intro.style.setProperty('--p', '100%');
+    document.body.classList.add('bang');
+    bangAt = performance.now() + 380;
+    setTimeout(() => document.body.classList.add('ready'), reduce ? 0 : 700);
+    try { sessionStorage.setItem('hf-intro', '1'); } catch {}
+  };
+  if (reduce) bang();
   else {
-    const tick = () => { p += Math.max(1, (100 - p) * 0.09); if (p >= 99.5) return done(); n.textContent = Math.floor(p); l.style.setProperty('--p', p + '%'); requestAnimationFrame(tick); };
-    tick();
+    const tick = now => {
+      if (bangAt < Infinity) return;
+      const k = Math.min(1, (now - t0) / dur), p = 100 * (1 - (1 - k) ** 3);
+      n.textContent = Math.floor(p); intro.style.setProperty('--p', p + '%');
+      if (k >= 1) bang(); else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    $('#skip').addEventListener('click', bang);
+    addEventListener('keydown', bang, {once: true});
   }
 }
 
@@ -93,7 +110,7 @@ h1.innerHTML = h1.textContent.split(' ').map((w, wi) => `<span style="display:in
     el.textContent = lines[li].slice(0, Math.max(ci, 0)) || '​';
     setTimeout(step, del ? 28 : 55);
   };
-  if (!reduce) setTimeout(step, 3200);
+  if (!reduce) { const wait = () => bangAt < Infinity ? setTimeout(step, 3400) : setTimeout(wait, 200); wait(); }
 }
 
 /* ---------- reveal + counters ---------- */
@@ -218,13 +235,13 @@ function nova(canvas, o) {
   const N = o.n;
   const vs = `
     attribute vec3 d; attribute vec3 r;
-    uniform float t, asp, sc, burst; uniform vec2 m;
+    uniform float t, asp, sc, burst, grow; uniform vec2 m;
     varying float a; varying vec3 col;
     mat2 rot(float x){return mat2(cos(x),-sin(x),sin(x),cos(x));}
     void main(){
       float life = fract(t * r.x * 0.06 + r.y);
       float shell = r.z;
-      float rad = (0.05 + pow(life, 0.55) * (0.9 + shell * 1.4)) * sc * (1.0 + burst * 0.8);
+      float rad = (0.05 + pow(life, 0.55) * (0.9 + shell * 1.4)) * sc * grow * (1.0 + burst * 0.8);
       vec3 p = d * rad;
       p.y *= 0.82;
       p.xz = rot(t * 0.05 + m.x * 0.35) * p.xz;
@@ -235,8 +252,8 @@ function nova(canvas, o) {
       gl_Position = vec4(s + vec2(${o.ox.toFixed(2)}, ${o.oy.toFixed(2)}), 0.0, 1.0);
       gl_PointSize = (1.0 + (1.0 - life) * 2.6) * (2.6 / z) * ${o.ps.toFixed(1)};
       a = (1.0 - life) * smoothstep(0.0, 0.06, life) * ${o.al.toFixed(2)};
-      vec3 hot = vec3(1.0, 0.95, 0.85), fire = vec3(1.0, 0.36, 0.12), ice = vec3(0.5, 0.82, 1.0);
-      col = mix(mix(hot, fire, smoothstep(0.0, 0.35, life)), ice, smoothstep(0.45, 1.0, life) * shell);
+      vec3 hot = vec3(0.93, 0.98, 1.0), fire = vec3(0.65, 0.88, 0.98), ice = vec3(0.12, 0.42, 0.85);
+      col = mix(mix(hot, fire, smoothstep(0.0, 0.3, life)), ice, smoothstep(0.25, 0.9, life));
     }`;
   const fs = `precision mediump float; varying float a; varying vec3 col;
     void main(){ vec2 c = gl_PointCoord - 0.5; float f = smoothstep(0.5, 0.0, length(c)); if (f < 0.01) discard; gl_FragColor = vec4(col * f * a, f * a); }`;
@@ -255,7 +272,7 @@ function nova(canvas, o) {
   const buf = (arr, name) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); };
   buf(D, 'd'); buf(R, 'r');
   const U = n => gl.getUniformLocation(pr, n);
-  const ut = U('t'), ua = U('asp'), us = U('sc'), um = U('m'), ub = U('burst');
+  const ut = U('t'), ua = U('asp'), us = U('sc'), um = U('m'), ub = U('burst'), ug = U('grow');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
   let w = 1, h = 1, vis = true, running = false, mx = 0, my = 0;
   const size = () => { const dpr = Math.min(devicePixelRatio, 1.75); w = canvas.width = Math.max(1, canvas.clientWidth * dpr); h = canvas.height = Math.max(1, canvas.clientHeight * dpr); gl.viewport(0, 0, w, h); if (reduce) frame(performance.now()); };
@@ -268,6 +285,9 @@ function nova(canvas, o) {
     const burst = o.scroll ? Math.min(1, Math.max(0, -r.top / r.height)) : 0;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(ut, t); gl.uniform1f(ua, w / h); gl.uniform1f(us, o.sc * (w / h < 1 ? .75 : 1)); gl.uniform2f(um, mx, my); gl.uniform1f(ub, burst);
+    let grow = 1;
+    if (o.scroll && !reduce) { const k = (now - bangAt) / 1800; grow = k <= 0 ? 0.03 : k >= 1 ? 1 : (1 - (1 - k) ** 4) * (1 + 0.35 * Math.sin(k * Math.PI)); }
+    gl.uniform1f(ug, grow);
     gl.drawArrays(gl.POINTS, 0, N);
     if (vis && !reduce) { running = true; requestAnimationFrame(frame); }
   }

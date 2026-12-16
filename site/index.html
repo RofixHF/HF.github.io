@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/hf-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
     <div class="icount"><span id="loadNum">0</span>%</div>
   </div>
   <i class="bar"></i>
-  <button id="skip" tabindex="-1">Skip intro</button>
+  <button id="skip" tabindex="-1" data-i="skip">Skip intro</button>
 </div>
 <div id="flash" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
@@ -34,7 +34,8 @@
 <header id="top">
   <a href="#home" class="mark" aria-label="Hamza Fakhir, back to top"><img src="assets/hf-logo.png" alt="" width="34" height="34"><span class="sigs"><i>&lt;</i> Hamza_Fakhir <i>/&gt;</i></span></a>
   <nav>
-    <a href="#work">Work</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#work" data-i="navWork">Work</a><a href="#services" data-i="navServices">Services</a><a href="#journey" data-i="navJourney">Journey</a><a href="#contact" data-i="navContact">Contact</a>
+    <div class="lang"><button id="langBtn" class="kbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg><span id="langCode">EN</span></button><ul id="langMenu" role="menu" hidden></ul></div>
     <button id="kbtn" class="kbtn" aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>
   </nav>
 </header>
@@ -43,54 +44,55 @@
 <section id="home" class="hero">
   <canvas id="nova" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <p class="kicker"><span class="dot"></span>Available for new projects · Stade, Germany</p>
+    <p class="kicker"><span class="dot"></span><span data-i="kicker">Available for new projects · Stade, Germany</span></p>
     <h1 class="split">Hamza Fakhir</h1>
-    <p class="rot">I <span id="rot">grow brands with paid media</span><span class="caret"></span></p>
-    <p class="lede">Growth marketer and full-stack developer. I run Google, Meta, TikTok and Snapchat campaigns that pay back, then build the stores and sites the traffic lands on.</p>
+    <p class="rot"><span id="rot">I grow brands with paid media</span><span class="caret"></span></p>
+    <p class="lede" data-i="lede">Growth marketer and full-stack developer. I run Google, Meta, TikTok and Snapchat campaigns that pay back, then build the stores and sites the traffic lands on.</p>
     <div class="ctas">
-      <a href="#work" class="btn hot mag">See the results</a>
-      <a href="#contact" class="btn ghost mag">Start a project</a>
+      <a href="#work" class="btn hot mag" data-i="cta1">See the results</a>
+      <a href="#contact" class="btn ghost mag" data-i="cta2">Start a project</a>
     </div>
   </div>
+  <p class="play" id="playHint" data-i="hint">Click and hold the star to collapse it. Let go to explode.</p>
   <a href="#proof" class="scroll-hint" aria-label="Scroll down"><span></span></a>
 </section>
 
 <div class="marquee" aria-label="Tools I work with"><div class="track" id="tools"></div></div>
 
 <section id="proof" class="proof">
-  <h2 class="reveal">Numbers from the ad accounts, not a pitch deck.</h2>
+  <h2 class="reveal" data-i="proofH">Numbers from the ad accounts, not a pitch deck.</h2>
   <div class="stats" id="stats"></div>
 </section>
 
 <section id="work" class="work">
-  <div class="head reveal"><h2>Selected work</h2><p>Campaign dashboards and builds from client projects. Tap any card to see the full screenshot.</p></div>
+  <div class="head reveal"><h2 data-i="workH">Selected work</h2><p data-i="workP">Campaign dashboards and builds from client projects. Tap any card to see the full screenshot.</p></div>
   <div class="grid" id="cases"></div>
 </section>
 
 <section id="services" class="services">
-  <h2 class="reveal">Three things, done end to end.</h2>
+  <h2 class="reveal" data-i="svcH">Three things, done end to end.</h2>
   <div class="svc" id="svc"></div>
 </section>
 
 <section id="journey" class="journey">
-  <h2 class="reveal">Journey</h2>
+  <h2 class="reveal" data-i="journeyH">Journey</h2>
   <ol class="tl" id="tl"></ol>
   <div class="edu reveal">
-    <h3>Education</h3>
-    <p><b>B.Tech, Computer Engineering</b> · Kharkiv National University of Radio Electronics, 2019 onward. Data structures, algorithms, databases, operating systems, AI.</p>
+    <h3 data-i="eduH">Education</h3>
+    <p data-i="eduP"><b>B.Tech, Computer Engineering</b> · Kharkiv National University of Radio Electronics, 2019 onward. Data structures, algorithms, databases, operating systems, AI.</p>
   </div>
-  <h3 class="reveal certh">Certifications</h3>
+  <h3 class="reveal certh" data-i="certH">Certifications</h3>
   <ul class="certs" id="certs"></ul>
 </section>
 
 <section id="contact" class="contact">
   <canvas id="nova2" aria-hidden="true"></canvas>
   <div class="contact-in">
-    <h2 class="big reveal">Let's make your numbers go supernova.</h2>
-    <p class="reveal">Tell me what you're selling and where it's stuck. I reply within 24 hours.</p>
+    <h2 class="big reveal" data-i="contactH">Let's make your numbers go supernova.</h2>
+    <p class="reveal" data-i="contactP">Tell me what you're selling and where it's stuck. I reply within 24 hours.</p>
     <div class="mail reveal">
       <a href="mailto:itshamzafakhirhf@gmail.com" class="btn hot mag" id="mailBtn">itshamzafakhirhf@gmail.com</a>
-      <button class="btn ghost mag" id="copyMail">Copy email</button>
+      <button class="btn ghost mag" id="copyMail" data-i="copy">Copy email</button>
     </div>
     <ul class="socials reveal">
       <li><a href="https://www.linkedin.com/in/HamzaFakhir/" rel="noopener" target="_blank">LinkedIn</a></li>
@@ -101,18 +103,19 @@
 </section>
 </main>
 
-<footer><span>© <span id="yr"></span> Hamza Fakhir</span><span>Built from scratch. No templates were harmed.</span></footer>
+<footer><span>© <span id="yr"></span> Hamza Fakhir</span><span data-i="footer">Built from scratch. No templates were harmed.</span></footer>
 
 <dialog id="lb"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 <dialog id="pal" aria-label="Command menu">
-  <input id="palIn" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands">
+  <input id="palIn" data-ip="palPh" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands">
   <ul id="palList" role="listbox"></ul>
-  <small>↑ ↓ to move · Enter to run · Esc to close</small>
+  <small id="palHelp">↑ ↓ to move · Enter to run · Esc to close</small>
 </dialog>
 
 <div id="toast" role="status"></div>
 
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

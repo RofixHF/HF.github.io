@@ -6,6 +6,9 @@ const fine = matchMedia('(pointer:fine)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
 
+/* remove the old site's cached service worker for returning visitors */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+
 /* ---------- language-independent content ---------- */
 const tools = ['Google Ads','Meta Ads','TikTok Ads','Snapchat Ads','Shopify','React','Node.js','Express','Flask','MongoDB','WordPress','AWS','Google Cloud','Azure','Firebase','Docker','Python','Git'];
 const stats = [{v:326, s:'%'}, {v:310, s:'%'}, {v:8.86, s:'M', d:2}, {v:57.9, s:'K', d:1}];
